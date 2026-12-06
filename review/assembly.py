@@ -21,8 +21,10 @@ pick = lambda wh: [s for s in ref if size(s) == wh][0]
 # ---------------- parameters (★ = estimate, measure) ----------------
 BOT, FLOOR_T = 0.0, 1.6
 FLOOR = BOT + FLOOR_T
-TRIM_FRONT, TRIM_BACK = 13.0, 19.0   # stock Air60: bottom -> trim, front / back (measured)
+POCKET_FLOOR = 0.8        # floor under the parts' pockets
+BAT = (118.0, 39.0, 3.9)  # Air60 battery, measured (thickness "a little under 4")
 FRAME_H = 11.0            # Air60 top frame thickness, all around (measured); its top = the trim
+TRIM_FRONT = FRAME_H + FLOOR_T   # front: frame + floor only (almost flush with the frame)
 TRIM_W, TRIM_D = 5.4, 4.0 # trim width / depth (trim top -> plate), measured
 TRIM_CH = 0.5             # trim edge chamfer (measured)
 PLATE_ABOVE_PCB = 3.5     # ★ plate top above PCB bottom
@@ -39,6 +41,25 @@ def box(x, y, z, w, d, h): return cq.Workplane().box(w, d, h, centered=False).tr
 def rbox(x, y, z, w, d, h, r):
     return cq.Workplane().center(x + w/2, y + d/2).rect(w, d).extrude(h).edges("|Z").fillet(r).translate((0, 0, z)).val()
 def cyl(r, h, x, y, z, d=(0, 0, 1)): return cq.Solid.makeCylinder(r, h, V(x, y, z), V(*d))
+def g2_outline(verts):
+    """verts: [(x, y, L, n)], counter-clockwise. Corner = superellipse |.|^n blend of leg length L
+    (n = 2: circular arc of radius L; n > 2: curvature 0 at both ends -> G2 with the straight edges)."""
+    N = len(verts); P = [np.array(v[:2], float) for v in verts]; edges = []; ends = []
+    for i, (x, y, L, n) in enumerate(verts):
+        a = P[i] - P[i-1]; a /= np.linalg.norm(a); b = P[(i+1) % N] - P[i]; b /= np.linalg.norm(b)
+        th = np.linspace(0, np.pi/2, 13)
+        pts = [P[i] - a*L*(1 - np.sin(t)**(2/n)) + b*L*(1 - np.cos(t)**(2/n)) for t in th]
+        pts = [V(p[0], p[1], 0) for p in pts]
+        if n == 2:
+            m = P[i] - a*L*(1 - math.sin(math.pi/4)) + b*L*(1 - math.cos(math.pi/4))
+            edges.append(cq.Edge.makeThreePointArc(pts[0], V(m[0], m[1], 0), pts[-1]))
+        else:
+            edges.append(cq.Edge.makeSpline(pts, tangents=[V(a[0], a[1], 0), V(b[0], b[1], 0)]))
+        ends.append((pts[0], pts[-1]))
+    allE = []
+    for i in range(N):
+        allE.append(edges[i]); allE.append(cq.Edge.makeLine(ends[i][1], ends[(i+1) % N][0]))
+    return cq.Wire.assembleEdges(allE)
 def poly(pts, z0, h): return cq.Workplane().polyline(pts).close().extrude(h).translate((0, 0, z0)).val()
 
 # ---------------- trackpad: as in the STEP (thick edge + port at the back), bottom flat ----------------
@@ -48,7 +69,10 @@ bottom = [f for f in big(tp) if f.normalAt().z < 0][0]
 n = bottom.normalAt(); phi = math.degrees(math.atan2(n.y, -n.z))
 tp = tp.rotate(V(0, c.y, c.z), V(1, c.y, c.z), phi)
 topf = [f for f in big(tp) if f.normalAt().z > 0][0]; nt = topf.normalAt()
-SLOPE = (TRIM_BACK - TRIM_FRONT) / KB[1]                    # trim plane, from the stock case
+_bat = pick((120, 40)).BoundingBox(); BAT_Y0 = _bat.center.y - BAT[1]/2
+# minimum incline: nothing may hang below the Air60 frame plane except its USB-C, so the battery (in a pocket,
+# as far back as the well allows) must clear the frame underside at its front edge
+SLOPE = (POCKET_FLOOR + BAT[2] + 0.3 + FRAME_H - TRIM_FRONT) / BAT_Y0
 ANG = math.degrees(math.atan(SLOPE))
 tp = tp.rotate(V(0, c.y, c.z), V(1, c.y, c.z), ANG - math.degrees(math.atan(-nt.y / nt.z)))   # trackpad top || trim
 def ztop(y): return TRIM_FRONT + SLOPE * y                   # trim = top plane
@@ -65,54 +89,34 @@ Y_FLAT = tb.ymax + GAP                                       # top plane flat be
 Z_BACK = ztop(Y_FLAT)
 print(f"slope {ANG:.2f} deg; thickness front {ztop(0):.1f} mm -> back {Z_BACK:.1f} mm")
 
-# ---------------- envelope ----------------
+# ---------------- envelope: ONE outline, G2 corners (straight back edge, flat bottom) ----------------
 HB = 60.0
-tray = rbox(0, 0, BOT, KB[0], KB[1], HB, 7.5)
-lobe = rbox(-25, KB_PORT_Y - 9, BOT, 45, 30, HB, 12)
 DX = tb.xmax + GAP + WALL
 Y_END = tb.ymax + GAP + 5.5 + WALL                             # behind the trackpad: vertical USB-C plug board + wall
-def YB(x): return 145.3 + (Y_END - 145.3) * (x + 15) / (DX + 15)   # one straight back edge
-# strip + dock as one outline: straight back edge, right-hand corners rounded in the sketch
-outline = [(-25, 110), (-15, 100), (KB[0] - 14, 100), (KB[0] - 14, 0), (DX, 0), (DX, Y_END), (-15, 145.3), (-25, 135.3)]
-strip = (cq.Workplane().placeSketch(cq.Sketch().polygon(outline + [outline[0]]).vertices(">X").fillet(9))
-         .extrude(HB).val())
-case = tray.fuse(strip).fuse(lobe).clean()
-for VR in (2.0, 1.5, 1.0):
-    try:
-        c_ = cq.Workplane().add(case).edges("|Z").fillet(VR).val()
-        if c_.isValid(): case = c_; break
-    except Exception: pass
-else: VR = 0
-print(f"vertical edge fillet r{VR}")
-# bottom: one flat plane; its whole outline rounded (handheld), largest radius OCC builds as a valid solid
-v0 = case.Volume(); bot_edges = [e for e in case.Edges() if abs(e.Center().z - BOT) < 1e-3]
-for BOT_R in (6.0, 5.0, 4.0, 3.0, 2.0):
-    try:
-        c_ = case.fillet(BOT_R, bot_edges)
-        if c_.isValid() and 0.97 * v0 < c_.Volume() < v0: case = c_; break
-    except Exception: pass
-else: BOT_R = 0
-print(f"bottom edge rounding r{BOT_R}")
+LX, LY0, YBL = -26.0, 69.0, 136.5                              # lobe: left edge, front edge, back-left height
+def YB(x): return YBL + (Y_END - YBL) * (x - LX) / (DX - LX)  # the straight back edge
+OUTLINE = [(0, 0, 7.5, 2),            # keyboard front-left: the Air60 frame's R7.5
+           (DX, 0, 12.6, 3), (DX, Y_END, 12.6, 3),            # dock corners (G2)
+           (LX, YBL, 16, 3), (LX, LY0, 18, 3),                # lobe corners (G2, larger: hand)
+           (0, LY0, 6, 2)]                                    # lobe front -> keyboard side (concave)
+case = cq.Solid.extrudeLinear(cq.Face.makeFromWires(g2_outline(OUTLINE)), V(0, 0, HB))
 # top: inclined plane, flat behind Y_FLAT (profile in YZ, extruded along X)
 prof = cq.Workplane("YZ").polyline([(-30, BOT - 1), (300, BOT - 1), (300, Z_BACK), (Y_FLAT, Z_BACK), (-30, ztop(-30))]) \
     .close().extrude(800).translate((-100, 0, 0)).val()
 case = case.intersect(prof)
-ENV = case
-try:   # 0.5 mm chamfer on the outer trim edge (matches the Air60 frame)
-    _e = [e for e in case.Edges() if not all(abs(v.Y - Y_FLAT) < 0.2 for v in e.Vertices()) and all(abs(v.Z - min(TRIM_FRONT + SLOPE*v.Y, TRIM_FRONT + SLOPE*Y_FLAT)) < 0.05 for v in e.Vertices())]
-    case = case.chamfer(0.5, None, _e)
-except Exception:
-    _ok = 0
-    for e0 in _e:   # one edge at a time: keep every edge OCC can chamfer
+def ztopv(v): return min(ztop(v.Y), Z_BACK)
+def round_loop(sh, pick_edges, radii, label):   # largest radius OCC builds as a valid solid
+    v0 = sh.Volume(); es = pick_edges(sh)
+    for r in radii:
         try:
-            m = [e for e in case.Edges() if e.Center().sub(e0.Center()).Length < 1e-3]
-            case = case.chamfer(0.5, None, m); _ok += 1
+            c_ = sh.fillet(r, es)
+            if c_.isValid() and 0.95 * v0 < c_.Volume() < v0: print(f"{label} rounding r{r} ({len(es)} edges)"); return c_, r
         except Exception: pass
-    print(f"outer chamfer: {_ok}/{len(_e)} edges")
-try:
-    lob = [e for e in case.Edges() if e.Center().x < -3 and e.Center().z > TRIM_FRONT - 1 and abs(e.Center().z - min(ztop(e.Center().y), ztop(Y_FLAT))) < 0.1]
-    case = case.fillet(3.0, lob)
-except Exception as e: print("lobe top fillet skipped:", type(e).__name__)
+    print(f"{label} rounding FAILED"); return sh, 0
+case, TOP_R = round_loop(case, lambda sh: [e for e in sh.Edges() if all(abs(v.Z - ztopv(v)) < 0.05 for v in e.Vertices())
+                                            and not all(abs(v.Y - Y_FLAT) < 0.2 for v in e.Vertices())], (4.0, 3.0, 2.5, 2.0), "top edge")
+case, BOT_R = round_loop(case, lambda sh: [e for e in sh.Edges() if all(abs(v.Z - BOT) < 1e-3 for v in e.Vertices())], (4.0, 3.0, 2.0), "bottom edge")
+ENV = case
 def above(dz):   # region above the plane ztop(y) - dz
     return cq.Workplane("YZ").polyline([(-30, ztop(-30) - dz), (300, ztop(300) - dz), (300, 200), (-30, 200)]) \
         .close().extrude(800).translate((-100, 0, 0)).val()
@@ -139,7 +143,7 @@ for label, fn in (("rim", lambda v: -1 < v.X < KB[0] + 1 and -1 < v.Y < KB[1] + 
             case = case.chamfer(TRIM_CH, None, m); _ok += 1
         except Exception: pass
     print(f"{label} chamfer: {_ok}/{len(_sel)} edges")
-bat = pick((120, 40)).BoundingBox()
+bat = _bat
 posts = sorted({(round((b := s.BoundingBox()).center.x, 2), round(b.center.y, 2)) for s in ref if size(s) == (4, 4)})
 for x, y in posts:
     case = case.fuse(cyl(2.0, zpcb(y) - FLOOR - 0.2, x, y, FLOOR).fuse(cq.Solid.makeCone(4.0, 2.0, 2.0, V(x, y, FLOOR), V(0, 0, 1))))
@@ -152,53 +156,82 @@ if TP_BOT - FLOOR > 3:
 TP_PLUG = (tb.center.x, tb.ymax)
 case = case.cut(rbox(TP_PLUG[0] - 7, TP_PLUG[1] - 1, TP_BOT + 0.5, 14, GAP + 6.5, Z_BACK - 1.6 - TP_BOT - 0.5, 2))
 
-# ---------------- back-left: lobe + strip cavity (wheel, button, power board) ----------------
+# ---------------- back-left lobe: key, scroll wheel on a bottom hatch ----------------
 CAV_TOP = Z_BACK - 2.0
-cav = poly([(-22, KB_PORT_Y - 6), (-3, KB_PORT_Y - 6), (-3, 117), (3, 117), (3, 141.5), (-12, 141.5), (-22, 136)], FLOOR, 60)
-case = case.cut(cav.intersect(box(-50, -10, FLOOR, 400, 300, CAV_TOP - FLOOR)))
-# rest of the back strip hollow (2.5 mm walls follow the taper)
-case = case.cut(poly([(40, 107.5), (272, 107.5), (272, YB(272) - 2.8), (40, YB(40) - 2.8)], FLOOR, CAV_TOP - FLOOR))
-case = case.cut(box(-5.8, KB_PORT_Y - 6, zpcb(KB_PORT_Y) - 1, 11.8, 12, ztop(KB_PORT_Y - 6) - 2.0 - zpcb(KB_PORT_Y) + 1))          # keyboard plug pocket
-case = case.cut(box(-4, 92, FLOOR, 8, 6, 4)).cut(box(-4, 99, FLOOR, 8, 5, 5))           # wire passes, lobe <-> well
-case = case.cut(box(52, 103.5, FLOOR, 36, 4.2, 2.5))                                     # low wire slot, board -> well
-WHL = (-12.5, 126.0)
+def under_skin(sh, t=1.8): return sh.cut(above(t)).intersect(box(-60, -10, FLOOR, 600, 300, CAV_TOP - FLOOR))
+cav = poly([(-23, 84), (-14, 72), (-3, 72), (-3, 108), (1.5, 108), (1.5, 133), (-11, 133), (-23, 121)], FLOOR, 60)
+case = case.cut(under_skin(cav))
+# rest of the back strip hollow (2.8 mm walls follow the back edge)
+case = case.cut(poly([(40, 107.5), (294, 107.5), (294, YB(294) - 2.8), (40, YB(40) - 2.8)], FLOOR, CAV_TOP - FLOOR))
+PLUG_POCKET = box(-5.8, KB_PORT_Y - 6, zpcb(KB_PORT_Y) - 1, 11.8, 12, ztop(KB_PORT_Y - 6) - 2.0 - zpcb(KB_PORT_Y) + 1)
+case = case.cut(PLUG_POCKET)                                                             # keyboard plug pocket
+case = case.cut(box(-4, 100.5, 2.2, 8, 5, 4.5))                                          # wire pass, lobe <-> well
+WHL = (-12.5, 116.0)
 wz0 = BOT - (FOOT_H - 1) + WHL_R + 0.3                                   # axle: wheel shows FOOT_H-1 below
-case = case.cut(rbox(WHL[0] - WHL_W/2 - 1, WHL[1] - 13.5, BOT - 1, WHL_W + 2, 27, 80, 1.5))   # through slot
-# left: bearing OD16 x 5 in a housing; right: encoder (D-shaft). Wheel + axle + bearing go in from below,
-# a glued retainer plug closes the bearing opening.
-BR_OD, BR_W = 16.0, 5.0
+BR_OD, BR_W, BR_ID = 10.0, 4.0, 4.5        # user's bearing: D10 x B4, bore ~4.5 (★ fits the wheel shaft)
 BX0 = WHL[0] - WHL_W/2 - 0.5 - BR_W
-case = case.fuse(box(-22.5, WHL[1] - 10.5, FLOOR, BX0 + BR_W + 0.6 + 22.5, 21, CAV_TOP - FLOOR))
+ENC_X, ENC_Z = WHL[0] + WHL_W/2 + 4, max(wz0 - 5, FLOOR + 0.5)
+# bearing housing hangs from the skin; its bore opens down onto the hatch
+case = case.fuse(box(LX + 2.5, WHL[1] - 10.5, FLOOR, BX0 + BR_W + 0.6 - LX - 2.5, 21, CAV_TOP - FLOOR))
 case = case.cut(cyl(BR_OD/2 + 0.05, BR_W + 0.2, BX0 - 0.1, WHL[1], wz0, (1, 0, 0)))
-case = case.cut(box(BX0 - 0.1, WHL[1] - BR_OD/2 - 0.05, BOT - 1, BR_W + 0.2, BR_OD + 0.1, wz0 + 1))
-case = case.cut(box(BX0 + BR_W, WHL[1] - 13.5, BOT - 1, 1.2, 27, 80))          # running gap bearing <-> wheel
-case = case.fuse(box(WHL[0] + WHL_W/2 + 4, WHL[1] - 6, FLOOR, 6, 12, max(wz0 - 5 - FLOOR, 0.5)))
-# top-left key: NuPhy low-profile switch (★ Gateron LP: 14 x 14 plate cutout) + spare NuPhy 1u cap.
-# Same stack as the keyboard: plate top KEY_PLATE below the keycap top; plate printed into a cup under the skin.
-SW_CUT, PLATE_T, KEY_PLATE = 14.0, 1.5, TRIM_D + KEYCAP_ABOVE_TRIM   # plate TRIM_D below the trim, as in the Air60
-KEY = (-13.0, 100.0)
+case = case.cut(box(BX0 - 0.1, WHL[1] - BR_OD/2 - 0.05, FLOOR - 0.01, BR_W + 0.2, BR_OD + 0.1, wz0 - FLOOR))
+case = case.cut(rbox(WHL[0] - WHL_W/2 - 1, WHL[1] - 13.5, FLOOR - 0.01, WHL_W + 2, 27, CAV_TOP - FLOOR, 1.5))   # wheel room
+case = case.cut(box(BX0 + BR_W, WHL[1] - 13.5, FLOOR - 0.01, 1.2, 27, CAV_TOP - FLOOR))                         # running gap
+# clean wheel windows: stadium slot sized to the wheel's chord + a 45 deg flare into the surface
+def stadium(L, W, z): return cq.Workplane().workplane(offset=z).center(WHL[0], WHL[1]).slot2D(L, W, 90).wires().val()
+def window(L, W, z_in, z_s, flare, up=True):
+    zf = z_s - flare if up else z_s + flare
+    lo, hi = (z_in, zf) if up else (zf, z_in)
+    prism = cq.Solid.extrudeLinear(cq.Face.makeFromWires(stadium(L, W, lo)), V(0, 0, hi - lo + 0.01))
+    fl = cq.Solid.makeLoft([stadium(L, W, zf), stadium(L + 2*flare + 1, W + 2*flare + 1, z_s + (0.5 if up else -0.5))], True)
+    return prism.fuse(fl)
+zt = ztop(WHL[1])
+WIN_L = 2 * math.sqrt(WHL_R**2 - max(0.0, CAV_TOP - 1 - wz0)**2) + 2.0   # wheel chord where it leaves the cavity + 1 mm each end
+TOP_WIN = window(WIN_L, WHL_W + 2, CAV_TOP - 1, zt, 1.5).rotate(V(0, WHL[1], zt), V(1, WHL[1], zt), ANG)
+case = case.cut(TOP_WIN)
+# bottom hatch (glued, lip on a 1.5 mm ledge): carries the bearing saddle, the encoder seat and the lower wheel window.
+# Wheel + axle + bearing + encoder are assembled on it and go in from below.
+hx, hy, hw, hd, hr = LX + 3, WHL[1] - 14.5, 3 - LX - 3, 29.0, 4.0
+case = case.cut(rbox(hx, hy, BOT - 1, hw, hd, 1.8, hr)).cut(rbox(hx + 1.5, hy + 1.5, 0.79, hw - 3, hd - 3, FLOOR - 0.79 + 0.02, hr - 1.5))
+hatch = rbox(hx + 0.1, hy + 0.1, BOT, hw - 0.2, hd - 0.2, 0.8, hr - 0.1).fuse(rbox(hx + 1.6, hy + 1.6, 0.8, hw - 3.2, hd - 3.2, FLOOR - 0.8, hr - 1.6))
+hatch = hatch.fuse(box(BX0, WHL[1] - BR_OD/2, FLOOR, BR_W, BR_OD, wz0 - FLOOR).cut(cyl(BR_OD/2, BR_W + 1, BX0 - 0.5, WHL[1], wz0, (1, 0, 0))))
+hatch = hatch.fuse(box(ENC_X, WHL[1] - 6, FLOOR, 6, 12, ENC_Z - FLOOR))
+hatch = hatch.cut(window(19.0, WHL_W + 2, FLOOR + 1, BOT, 1.0, up=False))
+# top-left key: NuPhy low-profile switch (★ Gateron LP: 14 x 14 plate cutout) + spare NuPhy 1u cap, tilted like the Air60 keys
+SW_CUT, PLATE_T, KEY_PLATE = 14.0, 1.5, TRIM_D + KEYCAP_ABOVE_TRIM
+KEY = (-13.5, 88.0)
 kx, ky = KEY
 k_top = ztop(ky) + KEYCAP_ABOVE_TRIM; k_plate = k_top - KEY_PLATE
 def ktilt(sh): return sh.rotate(V(0, ky, k_plate), V(1, ky, k_plate), ANG)
 cup = ktilt(rbox(kx - 11, ky - 11, k_plate - PLATE_T, 22, 22, 30, 3).cut(rbox(kx - 9.5, ky - 9.5, k_plate, 19, 19, 30, 2))
             .cut(box(kx - SW_CUT/2, ky - SW_CUT/2, k_plate - PLATE_T - 1, SW_CUT, SW_CUT, PLATE_T + 2)))
-case = case.fuse(cup.intersect(box(-24.9, KB_PORT_Y - 8.9, 0, 40, 40, 80)).intersect(prof))
+case = case.fuse(cup.intersect(ENV))
 case = case.cut(ktilt(rbox(kx - 9.5, ky - 9.5, k_plate, 19, 19, 30, 2)))           # key well through the skin
-case = case.cut(box(-5.8, KB_PORT_Y - 6, zpcb(KB_PORT_Y) - 1, 11.8, 12, ztop(KB_PORT_Y - 6) - 2.0 - zpcb(KB_PORT_Y) + 1))   # re-open plug pocket
+case = case.cut(PLUG_POCKET)
+# finger scoop under the key (the only shaped part of the bottom): spherical dish, 4 mm deep, skin kept
+DISH_C, DISH_RS, DISH_D = (-16.0, 82.5), 28.0, 4.0
+_dc = V(DISH_C[0], DISH_C[1], BOT + DISH_D - DISH_RS)
+sph = lambda r: cq.Solid.makeSphere(r, _dc, angleDegrees1=-90, angleDegrees2=90)
+case = case.fuse(sph(DISH_RS + FLOOR_T).intersect(ENV).intersect(box(-60, 0, BOT, 58.5, 200, 30))).cut(sph(DISH_RS))
 # power board (40 x 30) in the strip, POWER_IN facing the back wall
-PB = (50.0, 107.5)
-EL_Z = FLOOR + 1.0
-for dx, dy in [(2.5, 2.5), (37.5, 2.5), (2.5, 27.5), (37.5, 27.5)]:
-    case = case.fuse(cyl(1.6, 1.0, PB[0] + dx, PB[1] + dy, FLOOR))
+PB = (252.0, YB(292) - 2.8 - 30.5)    # next to the trackpad, front third under the keyboard
+case = case.cut(box(PB[0] - 0.5, KB[1] - WALL - 0.5, FLOOR, 41, WALL + 1, zfb(KB[1] - WALL) - FLOOR))   # through the well wall
+EL_Z = POCKET_FLOOR + 0.1                # flat on its pocket floor (tape), no standoffs
 pin_x, pin_z = PB[0] + 20, EL_Z + 1.6 + 1.6
 case = case.cut(cyl(1.9, 12, pin_x - 2.9, PB[1] + 29, pin_z, (0, 1, 0)).fuse(cyl(1.9, 12, pin_x + 2.9, PB[1] + 29, pin_z, (0, 1, 0)))
                 .fuse(box(pin_x - 2.9, PB[1] + 29, pin_z - 1.9, 5.8, 12, 3.8)))
 # XIAO + LiPo under the PCB
-XI = (16.0, 64.0); LI = (40.0, 64.0)
+XI = (16.0, 64.0); LI = (40.0, 67.0)
+
+# floor pockets: parts sink to POCKET_FLOOR so they clear the frame plane with the least incline
+POCKETS = {"kb_battery": (bat.center.x - BAT[0]/2, BAT_Y0, BAT[0], BAT[1]), "xiao": (XI[0], XI[1], 21, 17.8),
+           "xiao_battery": (LI[0], LI[1], 35, 30), "power_board": (PB[0], PB[1], 40, 30)}
+for k, (x_, y_, w_, d_) in POCKETS.items():
+    case = case.cut(box(x_ - 0.6, y_ - 0.6, POCKET_FLOOR, w_ + 1.2, d_ + 1.2, FLOOR - POCKET_FLOOR + 0.01))
 
 # ---------------- power-switch access ----------------
 # Air60 switches: back edge, left (★ x range); finger notch in the deck behind the frame, closed to the cavity
-KB_SW = (0.0, 34.0)                      # Air60 toggles at ~6.5 and ~26.5 mm from the left end (photo)
+KB_SW = (4.0, 34.0)                      # Air60 toggles at ~6.5 and ~26.5 mm from the left end (photo)
 x0, x1 = KB_SW
 n_top = zfb(KB[1]) + 4.0                 # ★ toggles low on the Air60 back face; pocket closed above (top skin intact)
 case = case.cut(rbox(x0, KB[1] - 3, BOT - 1, x1 - x0, 10, n_top - BOT + 1, 3))
@@ -217,7 +250,7 @@ for nm, y_ in {"front": 0, "keyboard back": 107, "back edge": 140}.items():
 
 # ---------------- glued splice plates (recessed into the local underside) ----------------
 plates = []
-for sx, ys in ((SPLITS[0], (14, 89)), (SPLITS[1], (60, 92))):
+for sx, ys in ((SPLITS[0], (14, 42)), (SPLITS[1], (60, 80))):
     for py in ys:
         zl = min(zbot(sx - 10, py), zbot(sx + 10, py)); zh = max(zbot(sx - 10, py), zbot(sx + 10, py))
         case = case.cut(box(sx - 15, py - 6, zl - 0.01, 30, 12, zh - zl + 1.2))
@@ -248,19 +281,19 @@ for r, row in enumerate(rows):
         cc = rbox(x + 0.6, y00 + (4 - r)*U + 0.6, T0 + KEYCAP_ABOVE_TRIM - 3.2, w*U - 1.2, U - 1.2, 3.2, 1.5)
         caps = cc if caps is None else caps.fuse(cc); x += w*U
 parts["keycaps"] = tilt(caps)
-def on_floor(sh, y0, lift=0.0):   # flat part resting on the inclined keyboard floor (bulge)
-    return sh.rotate(V(0, y0, FLOOR), V(1, y0, FLOOR), ANG).translate((0, 0, lift))
-parts["kb_battery"] = on_floor(box(bat.xmin, bat.ymin - 0.8, FLOOR, bat.xlen, bat.ylen, 4), bat.ymin - 0.8, 0.2)
+def on_floor(sh, y0, lift=0.0):   # part built at FLOOR -> lying flat in its floor pocket (0.1 tape)
+    return sh.translate((0, 0, POCKET_FLOOR + 0.1 - FLOOR))
+parts["kb_battery"] = on_floor(box(bat.center.x - BAT[0]/2, BAT_Y0, FLOOR, *BAT), BAT_Y0)
 parts["trackpad"] = tp
 wx, wy = WHL
 wheel = cyl(WHL_R, WHL_W, wx - WHL_W/2, wy, wz0, (1, 0, 0))
 for k in range(24):
     a = 2*np.pi*k/24
     wheel = wheel.fuse(cyl(0.6, WHL_W, wx - WHL_W/2, wy + (WHL_R - 0.3)*np.cos(a), wz0 + (WHL_R - 0.3)*np.sin(a), (1, 0, 0)))
-parts["scroll_wheel"] = wheel.fuse(cyl(1.0, WHL_W + 2*BR_W, BX0, wy, wz0, (1, 0, 0)))
-parts["bearing"] = cyl(BR_OD/2, BR_W, BX0, wy, wz0, (1, 0, 0)).cut(cyl(BR_OD/2 - 2.5, BR_W, BX0, wy, wz0, (1, 0, 0)))
-parts["bearing_retainer"] = box(BX0, wy - BR_OD/2, BOT, BR_W, BR_OD, wz0 - BR_OD/2 - BOT)
-parts["encoder"] = box(wx + WHL_W/2 + 4, wy - 6, max(wz0 - 5, FLOOR + 0.5), 6, 12, 10)      # ★ size
+parts["scroll_wheel"] = wheel.fuse(cyl(BR_ID/2, WHL_W + 2*BR_W + 4, BX0, wy, wz0, (1, 0, 0)))
+parts["bearing"] = cyl(BR_OD/2, BR_W, BX0, wy, wz0, (1, 0, 0)).cut(cyl(BR_ID/2, BR_W, BX0, wy, wz0, (1, 0, 0)))
+parts["wheel_hatch"] = hatch
+parts["encoder"] = box(ENC_X, wy - 6, ENC_Z, 6, 12, 10)      # ★ size
 sw = box(kx - 7, ky - 7, k_plate - PLATE_T - 2.2, 14, 14, 2.2).fuse(box(kx - 7.5, ky - 7.5, k_plate, 15, 15, 1.2)) \
     .fuse(box(kx - 2.5, ky - 2.5, k_plate + 1.2, 5, 5, k_top - 3.2 - k_plate - 1.2)) \
     .fuse(cyl(0.5, 3, kx - 4.4, ky + 4.7, k_plate - PLATE_T - 5.2)).fuse(cyl(0.5, 3, kx + 2.6, ky + 5.7, k_plate - PLATE_T - 5.2))
@@ -280,12 +313,12 @@ def wire(pts, z=None):
         s_ = cq.Solid.makeCylinder(0.6, (p1 - p0).Length, p0, p1 - p0); w = s_ if w is None else w.fuse(s_)
     return w
 wz = FLOOR + 0.8
-parts["wires"] = wire([(55, 108), (55, 95), (-2, 95)], wz) \
-    .fuse(wire([(67, 108), (67, 82)], wz)) \
-    .fuse(wire([(57, 94), (57, 98), (33, 98), (33, 82)], wz)) \
-    .fuse(wire([(26, 64), (26, 101.5), (-3, 101.5), (-3, 118)], wz)) \
-    .fuse(wire([(-3, 101.5), (kx, 101.5), (kx, 106)], wz)) \
-    .fuse(wire([(85.3, 108), (85.3, WY), (TP_PLUG[0], WY), (TP_PLUG[0], TP_PLUG[1])], wz))
+bx = PB[0]
+parts["wires"] = wire([(bx + 3, PB[1] + 1), (bx + 3, 95), (-2, 95)]) \
+    .fuse(wire([(bx + 10, PB[1] + 1), (bx + 10, 90), (38, 90), (38, 74)])) \
+    .fuse(wire([(26, 64), (26, 102), (-2, 102), (-2, 112)])) \
+    .fuse(wire([(-2, 102), (kx, 102), (kx, 99)])) \
+    .fuse(wire([(bx + 36, PB[1] + 2.6), (TP_PLUG[0], WY), (TP_PLUG[0], TP_PLUG[1])]))
 dw = None
 for dy, dz in DOWELS:
     d_ = cyl(1.5, 10, SPLITS[1] - 5, dy, dz, (1, 0, 0)); dw = d_ if dw is None else dw.fuse(d_)
@@ -295,9 +328,18 @@ for p in plates[1:]: parts["splice_plates"] = parts["splice_plates"].fuse(p)
 
 # ---------------- checks ----------------
 for k, sld in parts.items():
-    if k in ("splice_plates", "wires", "feet", "bearing_retainer", "dowels"): continue
+    if k in ("splice_plates", "wires", "dowels"): continue
     v = case.intersect(sld).Volume()
     print(f"  clash {k:13s} {v:8.1f} mm3" + ("   <-- CHECK" if v > 1 else ""))
+for a_, b_ in (("wheel_hatch", "scroll_wheel"), ("wheel_hatch", "bearing"), ("wheel_hatch", "encoder"), ("key_switch", "plugs"),
+               ("power_board", "kb_battery"), ("power_board", "trackpad")):
+    v = parts[a_].intersect(parts[b_]).Volume()
+    print(f"  {a_} vs {b_}: {v:.1f} mm3" + ("   <-- CHECK" if v > 0.5 else ""))
+# nothing below the Air60 frame plane inside the frame (PCB underside: sockets, LEDs) except its USB-C
+kb_under = rbox(WALL, WALL, BOT, KB[0] - 2*WALL, KB[1] - 2*WALL, 60, 4).intersect(above(FRAME_H))
+for k in ("kb_battery", "xiao", "xiao_battery", "power_board", "wires"):
+    v = kb_under.intersect(parts[k]).Volume()
+    print(f"  {k} above the frame plane: {v:.1f} mm3" + ("   <-- CHECK" if v > 0.5 else ""))
 kbu = parts["keyboard"]
 for k in ("kb_battery", "xiao", "xiao_battery", "power_board"):
     v = kbu.intersect(parts[k]).Volume()

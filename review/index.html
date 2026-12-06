@@ -81,15 +81,16 @@ const parts = {}, home = {};
 const C = new THREE.Vector3(218, 5, -70);   // model centre (Y-up; CAD (x,y,z) -> (x,z,-y))
 const V = { side:[[-1,0.02,0.001],420,new THREE.Vector3(0,9,-72)], iso:[[-0.4,0.8,0.85],640,C], top:[[0,1,0.001],900,C], front:[[0,0.3,1],860,C], back:[[0,0.45,-1],860,C],
   under:[[-0.35,-0.8,0.6],680,C], wheel:[[-0.55,0.55,0.6],170,new THREE.Vector3(0,5,-115)],
-  tpad:[[0.6,0.6,0.6],280,new THREE.Vector3(378,5,-62)], tsw:[[0.3,0.7,-0.8],170,new THREE.Vector3(430,12,-118)], ksw:[[0.2,0.75,-0.7],150,new THREE.Vector3(35,14,-108)], bay:[[0.15,1,0.55],230,new THREE.Vector3(30,0,-90)] };
+  tpad:[[0.6,0.6,0.6],280,new THREE.Vector3(378,5,-62)], tsw:[[0.3,0.7,-0.8],170,new THREE.Vector3(430,12,-118)], ksw:[[0.2,0.75,-0.7],150,new THREE.Vector3(35,14,-108)], bay:[[0.15,1,0.55],230,new THREE.Vector3(30,0,-90)],
+  lobe:[[-0.6,0.7,0.55],150,new THREE.Vector3(-5,10,-105)], lobeu:[[-0.6,-0.7,0.45],150,new THREE.Vector3(-5,5,-105)], lobeb:[[-0.5,0.45,-0.75],150,new THREE.Vector3(-5,10,-115)] };
 function view(v) {
   const [d, r, f] = V[v]; camera.position.copy(f).add(new THREE.Vector3(...d).normalize().multiplyScalar(r));
   controls.target.copy(f); controls.update();
   document.querySelectorAll("[data-v]").forEach(b => b.classList.toggle("on", b.dataset.v === v));
 }
 const G = { keyboard:["keyboard","kb_frame","keycaps","kb_battery"], trackpad:["trackpad"],
-  electronics:["scroll_wheel","encoder","key_switch","key_cap","bearing","bearing_retainer","xiao","xiao_battery","power_board","plugs","wires"] };
-const CASE = ["case_1","case_2","case_3","splice_plates","dowels"];
+  electronics:["scroll_wheel","encoder","key_switch","key_cap","bearing","xiao","xiao_battery","power_board","plugs","wires"] };
+const CASE = ["case_1","case_2","case_3","wheel_hatch","splice_plates","dowels"];
 function toggle(k, on) {
   if (k === "xray") CASE.forEach(n => parts[n]?.traverse(o => { if (o.isMesh) { o.material.transparent = on; o.material.opacity = on ? 0.22 : 1; o.material.depthWrite = !on; } }));
   else if (k === "explode") ["case_1","case_2","case_3"].forEach((n, i) => parts[n] && (parts[n].position.x = home[n] + (on ? (i - 1) * 40 : 0)));
@@ -104,7 +105,7 @@ renderer.domElement.addEventListener("dblclick", ev => {
   const hit = r.intersectObjects(Object.values(parts), true).find(h => h.object.visible);
   if (hit) { controls.target.copy(hit.point); controls.update(); }
 });
-const MAT = { case_1:[0x3b3f45,0.7], case_2:[0x3b3f45,0.7], case_3:[0x3b3f45,0.7], splice_plates:[0x9aa0a8,0.35], dowels:[0x9aa0a8,0.35], kb_frame:[0x8d9198,0.45], key_switch:[0x2b2b2b,0.5], key_cap:[0xe8e6df,0.6], bearing:[0xb8bcc2,0.25], bearing_retainer:[0x5a5f66,0.6], plugs:[0x2a2a2a,0.5], wires:[0xc0392b,0.6],
+const MAT = { case_1:[0x3b3f45,0.7], case_2:[0x3b3f45,0.7], case_3:[0x3b3f45,0.7], splice_plates:[0x9aa0a8,0.35], dowels:[0x9aa0a8,0.35], kb_frame:[0x8d9198,0.45], key_switch:[0x2b2b2b,0.5], key_cap:[0xe8e6df,0.6], bearing:[0xb8bcc2,0.25], wheel_hatch:[0x3b3f45,0.7], plugs:[0x2a2a2a,0.5], wires:[0xc0392b,0.6],
   keyboard:[0x1c1d20,0.5], keycaps:[0xe8e6df,0.6], kb_battery:[0x5a8cc8,0.5], trackpad:[0xc4c7cc,0.25],
   scroll_wheel:[0xe0702a,0.45], encoder:[0x333333,0.5], microswitch:[0x111111,0.5], xiao:[0x289650,0.5],
   xiao_battery:[0xdcb432,0.4], power_board:[0x1e3c96,0.5] };

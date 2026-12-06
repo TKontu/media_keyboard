@@ -385,3 +385,33 @@ CONFIG_ZMK_IDLE_SLEEP_TIMEOUT=120000   # 2 min → deep sleep
 - Power board moved to x 50–90 to clear the toggle pocket. Trackpad wire runs in a floor channel into the trackpad hollow.
 - Both glue joints use recessed underside splice plates again; the dowel stays.
 - OCC: the whole-loop bottom rounding builds only at R2 (R3–6 give invalid solids). Vertical edges R1. Fillets are accepted only when isValid().
+
+**Rev 2026-12-06 f (wheel corner):**
+- **Outline:** one sketch for the whole device, made with `g2_outline()` (superellipse n = 3 corners, so curvature is continuous where they meet the straight edges).
+  - Keyboard front-left: R7.5 arc, matching the Air60 frame.
+  - Dock corners: L12.6.
+  - Lobe back-left L16, lobe front-left L18.
+  - Concave junction where the lobe meets the keyboard side: R6.
+  - Top and bottom outer edges rounded R4; this works now that the outline is one clean solid.
+- **Moved toward the front:** key (−13.5, 100 → 88), wheel (−12.5, 126 → 116). The back-left height drops 145.3 → 136.5, so the back edge is nearly parallel to the front.
+- **Wheel windows:**
+  - Top: stadium 23 × 9, sized to the wheel's chord where it passes the skin, with a 1.5 mm 45° flare tilted with the deck.
+  - Bottom: stadium 19 × 9 with a 1 mm flare.
+- **Bearing:** D10 × B4 (user's, bore ~4.5 ★, fits the wheel shaft), replacing the OD16 × 5.
+- **Bottom hatch** (`wheel_hatch`, replaces the bearing_retainer block): 23 × 29, glued lip on a 1.5 mm ledge, flush. It carries the bearing saddle, the encoder seat and the lower window. Wheel + axle + bearing + encoder assemble on the hatch and go in from below.
+- **Finger scoop** under the key: spherical dish R28, 4 mm deep, 1.6 mm skin kept. It opens to the lobe's left/front side.
+- **Power board** moved next to the trackpad: x 252–292. The front third sits under the keyboard; the keyboard-well wall is cut out for it. POWER_IN is still in the back wall at x 272.
+- **Checks:**
+  - clashes ≤ 0.3 mm³
+  - pairwise checks: hatch/wheel/bearing/encoder, key switch/plug, board/battery/trackpad
+  - 0 through-holes, 0 exposed wires
+
+**Rev 2026-12-06 g (minimum incline):**
+- **Frame plane:** nothing hangs below the Air60 frame plane except its USB-C (user). The PCB underside, with sockets and LEDs, sits inside the 11 mm frame. So every part under the keyboard must clear the *frame plane*, not the PCB. A check for this is in assembly.py.
+- **Front:** frame + 1.6 floor = 12.6 mm, almost flush with the frame.
+- **Floor pockets:** parts lie flat in 0.8 mm-floor pockets, tape only. This covers the battery, XIAO, LiPo and power board; the board's standoffs are removed.
+- **Slope:** set by the Air60 battery (118 × 39 × 3.9, measured), whose back edge is at the keyboard well. It must clear the frame plane at its front edge (y 64.5), giving 3.0° (was 3.2°).
+- **Thickness:** 12.6 front → 18.2 keyboard back → 18.8 back edge (was 13 / 19 / 19.7).
+- **Moved:** XIAO LiPo to y 67; splice plates to y 14/42 (x 150) and 60/80 (x 297), clear of the pockets.
+- **Top wheel window:** its length is now computed from the wheel chord at the skin.
+- **Thinner still needs the battery moved further back, past the keyboard well.** That means removing the well wall, which supports the frame, or moving the battery partly into the strip.

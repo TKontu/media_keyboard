@@ -415,3 +415,13 @@ CONFIG_ZMK_IDLE_SLEEP_TIMEOUT=120000   # 2 min → deep sleep
 - **Moved:** XIAO LiPo to y 67; splice plates to y 14/42 (x 150) and 60/80 (x 297), clear of the pockets.
 - **Top wheel window:** its length is now computed from the wheel chord at the skin.
 - **Thinner still needs the battery moved further back, past the keyboard well.** That means removing the well wall, which supports the frame, or moving the battery partly into the strip.
+
+## Schematic (2026-12-06)
+`electronics/schematic.py` writes `electronics/media_keyboard.kicad_sch`. It's KiCad 9's native format, written directly, because KiCad's Python and IPC APIs have no schematic interface.
+- Symbols: stock KiCad symbols, plus custom XIAO / GL850G board / 56k plug-board symbols in `electronics/MK.kicad_sym`.
+- Checks: `kicad-cli sch erc` reports 0 violations. Exported as PDF and SVG.
+- Nets:
+  - +5V: U1 → J1 (Air60) / J2 (trackpad) VBUS and D1 anode
+  - XIAO_5V: D1 SS14 cathode → XIAO 5V
+  - BAT+ → SW1 → BAT_SW → XIAO BAT+; BAT− → XIAO BAT−
+  - ENC_A/ENC_B → D0/D1, encoder common → GND; KEY → D2, other side → GND

@@ -1,0 +1,1512 @@
+(kicad_sch (version 20250114) (generator "eeschema") (generator_version "9.0") (uuid "d7fece08-eabc-47f1-9835-3e01299b11a6") (paper "A4")
+(title_block (title "Media keyboard: power and wheel/button wiring") (date "2026-12-06") (rev "g"))
+(lib_symbols
+(symbol "Device:Battery_Cell"
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 0)
+			(hide yes)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(property "Reference" "BT"
+			(at 2.54 2.54 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "Battery_Cell"
+			(at 2.54 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 0 1.524 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 0 1.524 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Single-cell battery"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Sim.Device" "V"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Sim.Type" "DC"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Sim.Pins" "1=+ 2=-"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "ki_keywords" "battery cell"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(symbol "Battery_Cell_0_1"
+			(rectangle
+				(start -2.286 1.778)
+				(end 2.286 1.524)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type outline)
+				)
+			)
+			(rectangle
+				(start -1.524 1.016)
+				(end 1.524 0.508)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type outline)
+				)
+			)
+			(polyline
+				(pts
+					(xy 0 1.778) (xy 0 2.54)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 0 0.762) (xy 0 0)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 0.762 3.048) (xy 1.778 3.048)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 1.27 3.556) (xy 1.27 2.54)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "Battery_Cell_1_1"
+			(pin passive line
+				(at 0 5.08 270)
+				(length 2.54)
+				(name "+"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 0 -2.54 90)
+				(length 2.54)
+				(name "-"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+(symbol "Device:D_Schottky"
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 1.016)
+			(hide yes)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(property "Reference" "D"
+			(at 0 2.54 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "D_Schottky"
+			(at 0 -2.54 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Schottky diode"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "ki_keywords" "diode Schottky"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "ki_fp_filters" "TO-???* *_Diode_* *SingleDiode* D_*"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(symbol "D_Schottky_0_1"
+			(polyline
+				(pts
+					(xy -1.905 0.635) (xy -1.905 1.27) (xy -1.27 1.27) (xy -1.27 -1.27) (xy -0.635 -1.27) (xy -0.635 -0.635)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 1.27 1.27) (xy 1.27 -1.27) (xy -1.27 0) (xy 1.27 1.27)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 1.27 0) (xy -1.27 0)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "D_Schottky_1_1"
+			(pin passive line
+				(at -3.81 0 0)
+				(length 2.54)
+				(name "K"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 3.81 0 180)
+				(length 2.54)
+				(name "A"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+(symbol "Device:RotaryEncoder"
+		(pin_names
+			(offset 0.254)
+			(hide yes)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(property "Reference" "SW"
+			(at 0 6.604 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "RotaryEncoder"
+			(at 0 -6.604 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at -3.81 4.064 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 0 6.604 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Rotary encoder, dual channel, incremental quadrate outputs"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "ki_keywords" "rotary switch encoder"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "ki_fp_filters" "RotaryEncoder*"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(symbol "RotaryEncoder_0_1"
+			(rectangle
+				(start -5.08 5.08)
+				(end 5.08 -5.08)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type background)
+				)
+			)
+			(polyline
+				(pts
+					(xy -5.08 2.54) (xy -3.81 2.54) (xy -3.81 2.032)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -5.08 0) (xy -3.81 0) (xy -3.81 -1.016) (xy -3.302 -2.032)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -5.08 -2.54) (xy -3.81 -2.54) (xy -3.81 -2.032)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -4.318 0) (xy -3.81 0) (xy -3.81 1.016) (xy -3.302 2.032)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(circle
+				(center -3.81 0)
+				(radius 0.254)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type outline)
+				)
+			)
+			(polyline
+				(pts
+					(xy -0.635 -1.778) (xy -0.635 1.778)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(circle
+				(center -0.381 0)
+				(radius 1.905)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -0.381 -1.778) (xy -0.381 1.778)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(arc
+				(start -0.381 -2.794)
+				(mid -3.0988 -0.0635)
+				(end -0.381 2.667)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -0.127 1.778) (xy -0.127 -1.778)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 0.254 2.921) (xy -0.508 2.667) (xy 0.127 2.286)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 0.254 -3.048) (xy -0.508 -2.794) (xy 0.127 -2.413)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "RotaryEncoder_1_1"
+			(pin passive line
+				(at -7.62 2.54 0)
+				(length 2.54)
+				(name "A"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "A"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at -7.62 0 0)
+				(length 2.54)
+				(name "C"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "C"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at -7.62 -2.54 0)
+				(length 2.54)
+				(name "B"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "B"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+(symbol "MK:GL850G_power_board" (pin_numbers (hide yes)) (exclude_from_sim no) (in_bom yes) (on_board yes)
+  (property "Reference" "U" (at 0 6.68 0) (effects (font (size 1.27 1.27))))
+  (property "Value" "GL850G USB-C board (power splitter)" (at 0 -6.68 0) (effects (font (size 1.27 1.27))))
+  (property "Footprint" "" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+  (property "Datasheet" "" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+  (property "Description" "POWER_IN USB-C (5.1k CC on board) from a 5 V >= 2 A charger; USBIN unused; 5 V tapped at the board" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+  (symbol "GL850G_power_board_0_1" (rectangle (start -10.16 5.08) (end 10.16 -5.08) (stroke (width 0.254) (type default)) (fill (type background))))
+  (symbol "GL850G_power_board_1_1" (pin power_out line (at 12.70 2.54 180) (length 2.54) (name "5V" (effects (font (size 1.27 1.27)))) (number "5V" (effects (font (size 1.27 1.27))))) (pin power_out line (at 12.70 -2.54 180) (length 2.54) (name "GND" (effects (font (size 1.27 1.27)))) (number "GND" (effects (font (size 1.27 1.27)))))))
+(symbol "MK:USB_C_plug_4P_56k" (pin_numbers (hide yes)) (exclude_from_sim no) (in_bom yes) (on_board yes)
+  (property "Reference" "J" (at 0 4.14 0) (effects (font (size 1.27 1.27))))
+  (property "Value" "USB-C male 4P, 56k" (at 0 -4.14 0) (effects (font (size 1.27 1.27))))
+  (property "Footprint" "" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+  (property "Datasheet" "" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+  (property "Description" "Vertical USB-C patch-board plug, 4P, 56k CC->VBUS on board (default USB power)" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+  (symbol "USB_C_plug_4P_56k_0_1" (rectangle (start -5.08 2.54) (end 5.08 -2.54) (stroke (width 0.254) (type default)) (fill (type background))))
+  (symbol "USB_C_plug_4P_56k_1_1" (pin passive line (at -7.62 0.00 0) (length 2.54) (name "VBUS" (effects (font (size 1.27 1.27)))) (number "1" (effects (font (size 1.27 1.27))))) (pin passive line (at -7.62 -2.54 0) (length 2.54) (name "GND" (effects (font (size 1.27 1.27)))) (number "2" (effects (font (size 1.27 1.27)))))))
+(symbol "MK:XIAO_nRF52840_Plus" (pin_numbers (hide yes)) (exclude_from_sim no) (in_bom yes) (on_board yes)
+  (property "Reference" "U" (at 0 13.03 0) (effects (font (size 1.27 1.27))))
+  (property "Value" "XIAO nRF52840 Plus" (at 0 -13.03 0) (effects (font (size 1.27 1.27))))
+  (property "Footprint" "" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+  (property "Datasheet" "" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+  (property "Description" "Seeed XIAO nRF52840 Plus, ZMK; built-in LiPo charger" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+  (symbol "XIAO_nRF52840_Plus_0_1" (rectangle (start -10.16 11.43) (end 10.16 -11.43) (stroke (width 0.254) (type default)) (fill (type background))))
+  (symbol "XIAO_nRF52840_Plus_1_1" (pin passive line (at -12.70 8.89 0) (length 2.54) (name "5V" (effects (font (size 1.27 1.27)))) (number "14" (effects (font (size 1.27 1.27))))) (pin passive line (at -12.70 3.81 0) (length 2.54) (name "BAT+" (effects (font (size 1.27 1.27)))) (number "BAT+" (effects (font (size 1.27 1.27))))) (pin passive line (at -12.70 1.27 0) (length 2.54) (name "BAT-" (effects (font (size 1.27 1.27)))) (number "BAT-" (effects (font (size 1.27 1.27))))) (pin passive line (at -12.70 -11.43 0) (length 2.54) (name "GND" (effects (font (size 1.27 1.27)))) (number "13" (effects (font (size 1.27 1.27))))) (pin bidirectional line (at 12.70 8.89 180) (length 2.54) (name "D0" (effects (font (size 1.27 1.27)))) (number "1" (effects (font (size 1.27 1.27))))) (pin bidirectional line (at 12.70 6.35 180) (length 2.54) (name "D1" (effects (font (size 1.27 1.27)))) (number "2" (effects (font (size 1.27 1.27))))) (pin bidirectional line (at 12.70 3.81 180) (length 2.54) (name "D2" (effects (font (size 1.27 1.27)))) (number "3" (effects (font (size 1.27 1.27)))))))
+(symbol "Switch:SW_Push"
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 1.016)
+			(hide yes)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(property "Reference" "SW"
+			(at 1.27 2.54 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "SW_Push"
+			(at 0 -1.524 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 0 5.08 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 0 5.08 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Push button switch, generic, two pins"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "ki_keywords" "switch normally-open pushbutton push-button"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(symbol "SW_Push_0_1"
+			(circle
+				(center -2.032 0)
+				(radius 0.508)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 0 1.27) (xy 0 3.048)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(circle
+				(center 2.032 0)
+				(radius 0.508)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 2.54 1.27) (xy -2.54 1.27)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(pin passive line
+				(at -5.08 0 0)
+				(length 2.54)
+				(name "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 5.08 0 180)
+				(length 2.54)
+				(name "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+(symbol "Switch:SW_SPDT"
+		(pin_names
+			(offset 0)
+			(hide yes)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(property "Reference" "SW"
+			(at 0 5.08 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "SW_SPDT"
+			(at 0 -5.08 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 0 -7.62 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Switch, single pole double throw"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "ki_keywords" "switch single-pole double-throw spdt ON-ON"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(symbol "SW_SPDT_0_1"
+			(circle
+				(center -2.032 0)
+				(radius 0.4572)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -1.651 0.254) (xy 1.651 2.286)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(circle
+				(center 2.032 2.54)
+				(radius 0.4572)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(circle
+				(center 2.032 -2.54)
+				(radius 0.4572)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "SW_SPDT_1_1"
+			(rectangle
+				(start -3.175 3.81)
+				(end 3.175 -3.81)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type background)
+				)
+			)
+			(pin passive line
+				(at -5.08 0 0)
+				(length 2.54)
+				(name "B"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 5.08 2.54 180)
+				(length 2.54)
+				(name "A"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 5.08 -2.54 180)
+				(length 2.54)
+				(name "C"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "3"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+(symbol "power:+5V"
+		(power)
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 0)
+			(hide yes)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(property "Reference" "#PWR"
+			(at 0 -3.81 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "+5V"
+			(at 0 3.556 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+5V\""
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "ki_keywords" "global power"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(symbol "+5V_0_1"
+			(polyline
+				(pts
+					(xy -0.762 1.27) (xy 0 2.54)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 0 2.54) (xy 0.762 1.27)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 0 0) (xy 0 2.54)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "+5V_1_1"
+			(pin power_in line
+				(at 0 0 90)
+				(length 0)
+				(name "~"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+(symbol "power:GND"
+		(power)
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 0)
+			(hide yes)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(property "Reference" "#PWR"
+			(at 0 -6.35 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 0 -3.81 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "ki_keywords" "global power"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(symbol "GND_0_1"
+			(polyline
+				(pts
+					(xy 0 0) (xy 0 -1.27) (xy 1.27 -1.27) (xy 0 -2.54) (xy -1.27 -1.27) (xy 0 -1.27)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "GND_1_1"
+			(pin power_in line
+				(at 0 0 270)
+				(length 0)
+				(name "~"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+(symbol "power:PWR_FLAG"
+		(power)
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 0)
+			(hide yes)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(property "Reference" "#FLG"
+			(at 0 1.905 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "PWR_FLAG"
+			(at 0 3.81 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Special symbol for telling ERC where power comes from"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "ki_keywords" "flag power"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(symbol "PWR_FLAG_0_0"
+			(pin power_out line
+				(at 0 0 90)
+				(length 0)
+				(name "~"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(symbol "PWR_FLAG_0_1"
+			(polyline
+				(pts
+					(xy 0 0) (xy 0 1.27) (xy -1.016 1.905) (xy 0 2.54) (xy 1.016 1.905) (xy 0 1.27)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+)
+(symbol (lib_id "MK:GL850G_power_board") (at 50.80 50.80 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "51d401d0-2692-442d-90fb-359822028e59")
+  (property "Reference" "U1" (at 50.80 44.45 0) (effects (font (size 1.27 1.27))))
+  (property "Value" "GL850G USB-C board (power splitter)" (at 50.80 57.15 0) (effects (font (size 1.27 1.27))))
+  (property "Footprint" "" (at 50.80 50.80 0) (effects (font (size 1.27 1.27)) (hide yes)))
+  (property "Datasheet" "" (at 50.80 50.80 0) (effects (font (size 1.27 1.27)) (hide yes)))
+  (pin "5V" (uuid "46ede6b8-585d-480c-9089-620e4acfaffe"))(pin "GND" (uuid "f3f5f71a-92b7-4518-bc1c-cea08785f886"))
+  (instances (project "media_keyboard" (path "/d7fece08-eabc-47f1-9835-3e01299b11a6" (reference "U1") (unit 1)))))
+(wire (pts (xy 63.50 48.26) (xy 73.66 48.26)) (stroke (width 0) (type default)) (uuid "96d19c92-21c8-4393-8ca4-2c29db790a66"))
+(wire (pts (xy 73.66 48.26) (xy 73.66 45.72)) (stroke (width 0) (type default)) (uuid "f40e46cf-2e0d-4bda-bb27-7e0417a08854"))
+(symbol (lib_id "power:+5V") (at 73.66 45.72 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board no) (dnp no) (uuid "6e21d7bb-8b57-4119-be10-9fa94cf5ddb5")
+  (property "Reference" "#PWR01" (at 77.47 44.45 0) (effects (font (size 1.27 1.27)) (hide yes)))
+  (property "Value" "+5V" (at 73.66 41.91 0) (effects (font (size 1.27 1.27))))
+  (property "Footprint" "" (at 73.66 45.72 0) (effects (font (size 1.27 1.27)) (hide yes)))
+  (property "Datasheet" "" (at 73.66 45.72 0) (effects (font (size 1.27 1.27)) (hide yes)))
+  (pin "1" (uuid "203b80e5-dc80-433d-a537-5c808f01158b"))
+  (instances (project "media_keyboard" (path "/d7fece08-eabc-47f1-9835-3e01299b11a6" (reference "#PWR01") (unit 1)))))
+(wire (pts (xy 63.50 53.34) (xy 73.66 53.34)) (stroke (width 0) (type default)) (uuid "bab301a2-b0ef-4d9a-9230-4b0d659aa2b4"))
+(wire (pts (xy 73.66 53.34) (xy 73.66 55.88)) (stroke (width 0) (type default)) (uuid "a52b9979-29c2-4c6f-a4ee-79774023bd0b"))
+(symbol (lib_id "power:GND") (at 73.66 55.88 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board no) (dnp no) (uuid "bb0c70d4-3d04-446a-b47a-31f975f028cb")
+  (property "Reference" "#PWR02" (at 77.47 54.61 0) (effects (font (size 1.27 1.27)) (hide yes)))
+  (property "Value" "GND" (at 73.66 60.33 0) (effects (font (size 1.27 1.27))))
+  (property "Footprint" "" (at 73.66 55.88 0) (effects (font (size 1.27 1.27)) (hide yes)))
+  (property "Datasheet" "" (at 73.66 55.88 0) (effects (font (size 1.27 1.27)) (hide yes)))
+  (pin "1" (uuid "8dbf10d6-ec71-4e22-a733-9416bee2812e"))
+  (instances (project "media_keyboard" (path "/d7fece08-eabc-47f1-9835-3e01299b11a6" (reference "#PWR02") (unit 1)))))
+(symbol (lib_id "MK:USB_C_plug_4P_56k") (at 50.80 81.28 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "89a61837-56db-421b-b6f1-ef70497a1f6d")
+  (property "Reference" "J1" (at 50.80 74.93 0) (effects (font (size 1.27 1.27)) (justify left)))
+  (property "Value" "USB-C plug 56k -> Air60" (at 57.15 81.28 0) (effects (font (size 1.27 1.27)) (justify left)))
+  (property "Footprint" "" (at 50.80 81.28 0) (effects (font (size 1.27 1.27)) (hide yes)))
+  (property "Datasheet" "" (at 50.80 81.28 0) (effects (font (size 1.27 1.27)) (hide yes)))
+  (pin "1" (uuid "ad308dcd-6d9f-45c3-899f-b11ce5b15d78"))(pin "2" (uuid "2d1e3124-22ff-4b2a-ba0c-cb5be073fd40"))
+  (instances (project "media_keyboard" (path "/d7fece08-eabc-47f1-9835-3e01299b11a6" (reference "J1") (unit 1)))))
+(wire (pts (xy 43.18 81.28) (xy 38.10 81.28)) (stroke (width 0) (type default)) (uuid "fc474ddd-8ead-4a7f-b7d2-8330677f8715"))
+(wire (pts (xy 38.10 81.28) (xy 38.10 78.74)) (stroke (width 0) (type default)) (uuid "a1efdef1-37ce-49b9-a9c9-28b7668183d1"))
+(symbol (lib_id "power:+5V") (at 38.10 78.74 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board no) (dnp no) (uuid "e6172646-5ee6-46a8-b1de-ec346c1b80df")
+  (property "Reference" "#PWR03" (at 41.91 77.47 0) (effects (font (size 1.27 1.27)) (hide yes)))
+  (property "Value" "+5V" (at 38.10 74.93 0) (effects (font (size 1.27 1.27))))
+  (property "Footprint" "" (at 38.10 78.74 0) (effects (font (size 1.27 1.27)) (hide yes)))
+  (property "Datasheet" "" (at 38.10 78.74 0) (effects (font (size 1.27 1.27)) (hide yes)))
+  (pin "1" (uuid "b100001a-e1eb-49c2-9dc1-98c9647f3b95"))
+  (instances (project "media_keyboard" (path "/d7fece08-eabc-47f1-9835-3e01299b11a6" (reference "#PWR03") (unit 1)))))
+(wire (pts (xy 43.18 83.82) (xy 38.10 83.82)) (stroke (width 0) (type default)) (uuid "6875493c-ab6a-4280-8ffb-cfe6bb531a4d"))
+(wire (pts (xy 38.10 83.82) (xy 38.10 86.36)) (stroke (width 0) (type default)) (uuid "ad4ba4fc-3fd7-4c57-959b-9ec9051f24d1"))
+(symbol (lib_id "power:GND") (at 38.10 86.36 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board no) (dnp no) (uuid "47cb26a3-2216-4e45-b4b1-7689e028597e")
+  (property "Reference" "#PWR04" (at 41.91 85.09 0) (effects (font (size 1.27 1.27)) (hide yes)))
+  (property "Value" "GND" (at 38.10 90.81 0) (effects (font (size 1.27 1.27))))
+  (property "Footprint" "" (at 38.10 86.36 0) (effects (font (size 1.27 1.27)) (hide yes)))
+  (property "Datasheet" "" (at 38.10 86.36 0) (effects (font (size 1.27 1.27)) (hide yes)))
+  (pin "1" (uuid "96473160-e1b2-43ef-9b01-34ac7a1b29d4"))
+  (instances (project "media_keyboard" (path "/d7fece08-eabc-47f1-9835-3e01299b11a6" (reference "#PWR04") (unit 1)))))
+(symbol (lib_id "MK:USB_C_plug_4P_56k") (at 50.80 101.60 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "73e676d5-f92a-4933-a30b-68122c0c687b")
+  (property "Reference" "J2" (at 50.80 95.25 0) (effects (font (size 1.27 1.27)) (justify left)))
+  (property "Value" "USB-C plug 56k -> Magic Trackpad 2" (at 57.15 101.60 0) (effects (font (size 1.27 1.27)) (justify left)))
+  (property "Footprint" "" (at 50.80 101.60 0) (effects (font (size 1.27 1.27)) (hide yes)))
+  (property "Datasheet" "" (at 50.80 101.60 0) (effects (font (size 1.27 1.27)) (hide yes)))
+  (pin "1" (uuid "24e9d68b-90f1-4abb-a7ce-ae9ccd70c160"))(pin "2" (uuid "14004df9-3893-4c55-9492-83e81f65ff47"))
+  (instances (project "media_keyboard" (path "/d7fece08-eabc-47f1-9835-3e01299b11a6" (reference "J2") (unit 1)))))
+(wire (pts (xy 43.18 101.60) (xy 38.10 101.60)) (stroke (width 0) (type default)) (uuid "a686a247-e55a-4517-a5cc-37e74b54017c"))
+(wire (pts (xy 38.10 101.60) (xy 38.10 99.06)) (stroke (width 0) (type default)) (uuid "00432984-9384-4222-8bec-761b970ec9a5"))
+(symbol (lib_id "power:+5V") (at 38.10 99.06 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board no) (dnp no) (uuid "59ea70cc-1ef4-4ad2-a59b-52a0ea9c89bd")
+  (property "Reference" "#PWR05" (at 41.91 97.79 0) (effects (font (size 1.27 1.27)) (hide yes)))
+  (property "Value" "+5V" (at 38.10 95.25 0) (effects (font (size 1.27 1.27))))
+  (property "Footprint" "" (at 38.10 99.06 0) (effects (font (size 1.27 1.27)) (hide yes)))
+  (property "Datasheet" "" (at 38.10 99.06 0) (effects (font (size 1.27 1.27)) (hide yes)))
+  (pin "1" (uuid "2e682f14-38d1-4e41-8212-b4097a3bd6ae"))
+  (instances (project "media_keyboard" (path "/d7fece08-eabc-47f1-9835-3e01299b11a6" (reference "#PWR05") (unit 1)))))
+(wire (pts (xy 43.18 104.14) (xy 38.10 104.14)) (stroke (width 0) (type default)) (uuid "847143cc-f866-4c38-a863-724311803dd5"))
+(wire (pts (xy 38.10 104.14) (xy 38.10 106.68)) (stroke (width 0) (type default)) (uuid "1f0bc938-810b-44a3-bea6-6f3554d780dd"))
+(symbol (lib_id "power:GND") (at 38.10 106.68 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board no) (dnp no) (uuid "b472438f-a0a1-4122-9a48-2a6da5a0be00")
+  (property "Reference" "#PWR06" (at 41.91 105.41 0) (effects (font (size 1.27 1.27)) (hide yes)))
+  (property "Value" "GND" (at 38.10 111.13 0) (effects (font (size 1.27 1.27))))
+  (property "Footprint" "" (at 38.10 106.68 0) (effects (font (size 1.27 1.27)) (hide yes)))
+  (property "Datasheet" "" (at 38.10 106.68 0) (effects (font (size 1.27 1.27)) (hide yes)))
+  (pin "1" (uuid "d34b8e0d-182d-4bc6-9582-1c3734c55015"))
+  (instances (project "media_keyboard" (path "/d7fece08-eabc-47f1-9835-3e01299b11a6" (reference "#PWR06") (unit 1)))))
+(symbol (lib_id "Device:D_Schottky") (at 104.14 50.80 180) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "f3a4bda9-4333-4495-8164-05260b71daad")
+  (property "Reference" "D1" (at 104.14 44.45 0) (effects (font (size 1.27 1.27))))
+  (property "Value" "SS14" (at 104.14 57.15 0) (effects (font (size 1.27 1.27))))
+  (property "Footprint" "" (at 104.14 50.80 0) (effects (font (size 1.27 1.27)) (hide yes)))
+  (property "Datasheet" "" (at 104.14 50.80 0) (effects (font (size 1.27 1.27)) (hide yes)))
+  (pin "1" (uuid "3fd3e730-1298-477f-9a1c-4f0e3137279a"))(pin "2" (uuid "3e084c73-8732-4e27-9c42-191452da5826"))
+  (instances (project "media_keyboard" (path "/d7fece08-eabc-47f1-9835-3e01299b11a6" (reference "D1") (unit 1)))))
+(wire (pts (xy 100.33 50.80) (xy 95.25 50.80)) (stroke (width 0) (type default)) (uuid "926bf748-9e64-45db-9a5b-8e187056dfc8"))
+(wire (pts (xy 95.25 50.80) (xy 95.25 48.26)) (stroke (width 0) (type default)) (uuid "b26f86b2-e6d4-401c-89b4-c95ed81e93a5"))
+(symbol (lib_id "power:+5V") (at 95.25 48.26 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board no) (dnp no) (uuid "7a3bd4fe-6edc-42c6-ac75-06f4f2d8fefe")
+  (property "Reference" "#PWR07" (at 99.06 46.99 0) (effects (font (size 1.27 1.27)) (hide yes)))
+  (property "Value" "+5V" (at 95.25 44.45 0) (effects (font (size 1.27 1.27))))
+  (property "Footprint" "" (at 95.25 48.26 0) (effects (font (size 1.27 1.27)) (hide yes)))
+  (property "Datasheet" "" (at 95.25 48.26 0) (effects (font (size 1.27 1.27)) (hide yes)))
+  (pin "1" (uuid "20ffe26c-51cf-463f-921a-d9007d11669f"))
+  (instances (project "media_keyboard" (path "/d7fece08-eabc-47f1-9835-3e01299b11a6" (reference "#PWR07") (unit 1)))))
+(wire (pts (xy 107.95 50.80) (xy 113.03 50.80)) (stroke (width 0) (type default)) (uuid "470424d4-1296-4016-9a8a-c9b535754ab2"))
+(label "XIAO_5V" (at 113.03 50.80 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "f2f13039-ae8f-411c-a142-42d94947b0d8"))
+(symbol (lib_id "MK:XIAO_nRF52840_Plus") (at 167.64 81.28 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "bb71cac4-c8df-45f1-a43c-5ccd83b0bc89")
+  (property "Reference" "U2" (at 167.64 66.04 0) (effects (font (size 1.27 1.27))))
+  (property "Value" "XIAO nRF52840 Plus" (at 167.64 96.52 0) (effects (font (size 1.27 1.27))))
+  (property "Footprint" "" (at 167.64 81.28 0) (effects (font (size 1.27 1.27)) (hide yes)))
+  (property "Datasheet" "" (at 167.64 81.28 0) (effects (font (size 1.27 1.27)) (hide yes)))
+  (pin "14" (uuid "1899b864-641b-4745-b51a-5f7d0dac11c7"))(pin "BAT+" (uuid "46342484-98a4-46d1-85a2-c53f368a32cf"))(pin "BAT-" (uuid "b78f6874-98ff-4eb0-b433-91ebafedf8b3"))(pin "13" (uuid "99654895-38c7-47d7-85ec-e4ff458c1afd"))(pin "1" (uuid "12abd3ee-9aaa-4a04-a2f6-205453a8cc88"))(pin "2" (uuid "b501909c-4adf-4a93-9e83-876ce640f536"))(pin "3" (uuid "e3f64109-04a8-4c59-a698-0fba19ce3322"))
+  (instances (project "media_keyboard" (path "/d7fece08-eabc-47f1-9835-3e01299b11a6" (reference "U2") (unit 1)))))
+(wire (pts (xy 154.94 72.39) (xy 149.86 72.39)) (stroke (width 0) (type default)) (uuid "279d103b-287a-4943-93a1-57d70dd54b89"))
+(label "XIAO_5V" (at 149.86 72.39 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "64e63318-fbff-44a3-8f18-67e0ce85388f"))
+(wire (pts (xy 154.94 92.71) (xy 149.86 92.71)) (stroke (width 0) (type default)) (uuid "aaaf16ff-8574-49c0-bf60-956eef99ce7c"))
+(wire (pts (xy 149.86 92.71) (xy 149.86 95.25)) (stroke (width 0) (type default)) (uuid "34e72f28-d5a5-416b-b109-396f19682f31"))
+(symbol (lib_id "power:GND") (at 149.86 95.25 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board no) (dnp no) (uuid "538f8f8d-e56e-40e1-a34c-28e27297d4bb")
+  (property "Reference" "#PWR08" (at 153.67 93.98 0) (effects (font (size 1.27 1.27)) (hide yes)))
+  (property "Value" "GND" (at 149.86 99.70 0) (effects (font (size 1.27 1.27))))
+  (property "Footprint" "" (at 149.86 95.25 0) (effects (font (size 1.27 1.27)) (hide yes)))
+  (property "Datasheet" "" (at 149.86 95.25 0) (effects (font (size 1.27 1.27)) (hide yes)))
+  (pin "1" (uuid "13546ebd-ff19-42fa-8e50-ced889b2aa66"))
+  (instances (project "media_keyboard" (path "/d7fece08-eabc-47f1-9835-3e01299b11a6" (reference "#PWR08") (unit 1)))))
+(wire (pts (xy 154.94 77.47) (xy 149.86 77.47)) (stroke (width 0) (type default)) (uuid "1de073c3-84c3-488d-9637-0eb6bd544fe3"))
+(label "BAT_SW" (at 149.86 77.47 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "83f0ab0e-a2be-4dfc-82c4-8b9c4b3a1127"))
+(wire (pts (xy 154.94 80.01) (xy 149.86 80.01)) (stroke (width 0) (type default)) (uuid "b79d9730-c76b-46ee-9df9-275318a7170d"))
+(label "BAT-" (at 149.86 80.01 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "576bc951-7b5b-4475-bd02-8562653fd53e"))
+(symbol (lib_id "Switch:SW_SPDT") (at 129.54 114.30 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "ad2a1018-9c6d-4665-9485-4a08ee1caf6b")
+  (property "Reference" "SW1" (at 129.54 107.95 0) (effects (font (size 1.27 1.27))))
+  (property "Value" "SS12D00 (battery on/off, optional)" (at 129.54 120.65 0) (effects (font (size 1.27 1.27))))
+  (property "Footprint" "" (at 129.54 114.30 0) (effects (font (size 1.27 1.27)) (hide yes)))
+  (property "Datasheet" "" (at 129.54 114.30 0) (effects (font (size 1.27 1.27)) (hide yes)))
+  (pin "2" (uuid "a445abdf-67e4-4929-b372-a9502571d12d"))(pin "1" (uuid "33e9cb28-6bf1-45e8-a267-9febe78a7f6b"))(pin "3" (uuid "e6671e39-56c8-4c12-9b59-02e9f3a2f4f9"))
+  (instances (project "media_keyboard" (path "/d7fece08-eabc-47f1-9835-3e01299b11a6" (reference "SW1") (unit 1)))))
+(wire (pts (xy 124.46 114.30) (xy 119.38 114.30)) (stroke (width 0) (type default)) (uuid "a3a2d660-6e57-440f-ae04-1e148f3488fd"))
+(label "BAT+" (at 119.38 114.30 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "cfd702ad-7952-4ba6-99e2-376e1cadb723"))
+(wire (pts (xy 134.62 111.76) (xy 139.70 111.76)) (stroke (width 0) (type default)) (uuid "411bd1f3-adc5-4184-8716-2e7fbdeb145c"))
+(label "BAT_SW" (at 139.70 111.76 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "6674335b-e261-4a21-ae8f-1f79d4755104"))
+(no_connect (at 134.62 116.84) (uuid "57a104ce-2c81-4906-a2c2-68e25713c5e9"))
+(symbol (lib_id "Device:Battery_Cell") (at 91.44 124.46 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "e28a5866-dae0-459d-af84-20c3906427eb")
+  (property "Reference" "BT1" (at 95.25 123.19 0) (effects (font (size 1.27 1.27)) (justify left)))
+  (property "Value" "LP403035 3.7 V 400 mAh" (at 95.25 125.73 0) (effects (font (size 1.27 1.27)) (justify left)))
+  (property "Footprint" "" (at 91.44 124.46 0) (effects (font (size 1.27 1.27)) (hide yes)))
+  (property "Datasheet" "" (at 91.44 124.46 0) (effects (font (size 1.27 1.27)) (hide yes)))
+  (pin "1" (uuid "c360bd1f-ebcf-49c4-9f15-7696d4df277d"))(pin "2" (uuid "f1d1f6db-384f-4f4b-8619-a64e3fcf65fc"))
+  (instances (project "media_keyboard" (path "/d7fece08-eabc-47f1-9835-3e01299b11a6" (reference "BT1") (unit 1)))))
+(wire (pts (xy 91.44 119.38) (xy 91.44 114.30)) (stroke (width 0) (type default)) (uuid "bb1c3920-3645-4c7b-be52-c5f85b5f1b14"))
+(label "BAT+" (at 91.44 114.30 90) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "83a09a43-e676-461b-ba60-729c181f2161"))
+(wire (pts (xy 91.44 127.00) (xy 91.44 132.08)) (stroke (width 0) (type default)) (uuid "32581e90-5d8c-4ef6-8c2e-332a75f5c0d3"))
+(label "BAT-" (at 91.44 132.08 270) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "dfeecc0c-2069-49cc-951b-dec83c450f69"))
+(symbol (lib_id "Device:RotaryEncoder") (at 228.60 71.12 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "fe1f34f9-0a1c-47ae-894c-abbf34d3b128")
+  (property "Reference" "SW2" (at 228.60 64.77 0) (effects (font (size 1.27 1.27))))
+  (property "Value" "Scroll wheel encoder (mouse, 3-pin)" (at 228.60 77.47 0) (effects (font (size 1.27 1.27))))
+  (property "Footprint" "" (at 228.60 71.12 0) (effects (font (size 1.27 1.27)) (hide yes)))
+  (property "Datasheet" "" (at 228.60 71.12 0) (effects (font (size 1.27 1.27)) (hide yes)))
+  (pin "A" (uuid "dc54995e-1b7c-49e8-bf07-488ece1028df"))(pin "C" (uuid "96293566-4384-458b-8cee-0d199becd0ea"))(pin "B" (uuid "26ae23d4-a0e0-4d61-9f04-62b199378350"))
+  (instances (project "media_keyboard" (path "/d7fece08-eabc-47f1-9835-3e01299b11a6" (reference "SW2") (unit 1)))))
+(wire (pts (xy 220.98 68.58) (xy 215.90 68.58)) (stroke (width 0) (type default)) (uuid "fb7fd49f-ac05-4a92-bcac-e579ee9bb4e1"))
+(label "ENC_A" (at 215.90 68.58 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "e0f47610-5559-4fb3-bbfc-0ad0498396ea"))
+(wire (pts (xy 220.98 73.66) (xy 215.90 73.66)) (stroke (width 0) (type default)) (uuid "b2f508aa-a058-4f1f-961e-d578b18c9ec5"))
+(label "ENC_B" (at 215.90 73.66 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "cc363efa-c11a-47e6-85b6-35cd3257c9ec"))
+(wire (pts (xy 220.98 71.12) (xy 205.74 71.12)) (stroke (width 0) (type default)) (uuid "3c64e401-5ed8-443e-a45e-d720af4256df"))
+(wire (pts (xy 205.74 71.12) (xy 205.74 73.66)) (stroke (width 0) (type default)) (uuid "8b5089c2-9fce-45f7-be7d-d5df1399398d"))
+(symbol (lib_id "power:GND") (at 205.74 73.66 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board no) (dnp no) (uuid "36b37085-b936-4fde-ad3d-73aa6157a13b")
+  (property "Reference" "#PWR09" (at 209.55 72.39 0) (effects (font (size 1.27 1.27)) (hide yes)))
+  (property "Value" "GND" (at 205.74 78.11 0) (effects (font (size 1.27 1.27))))
+  (property "Footprint" "" (at 205.74 73.66 0) (effects (font (size 1.27 1.27)) (hide yes)))
+  (property "Datasheet" "" (at 205.74 73.66 0) (effects (font (size 1.27 1.27)) (hide yes)))
+  (pin "1" (uuid "53e13054-a81b-4abd-a6f9-a446e906d11e"))
+  (instances (project "media_keyboard" (path "/d7fece08-eabc-47f1-9835-3e01299b11a6" (reference "#PWR09") (unit 1)))))
+(symbol (lib_id "Switch:SW_Push") (at 228.60 101.60 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "63e9c619-fbfb-45bc-8b6e-be9f51b5079c")
+  (property "Reference" "SW3" (at 228.60 92.07 0) (effects (font (size 1.27 1.27))))
+  (property "Value" "NuPhy low-profile switch (top-left key)" (at 228.60 95.25 0) (effects (font (size 1.27 1.27))))
+  (property "Footprint" "" (at 228.60 101.60 0) (effects (font (size 1.27 1.27)) (hide yes)))
+  (property "Datasheet" "" (at 228.60 101.60 0) (effects (font (size 1.27 1.27)) (hide yes)))
+  (pin "1" (uuid "a10783df-f9ee-46f2-87e4-fff11e6d5938"))(pin "2" (uuid "71f6ec4e-c4ca-4670-869e-7cc3c4c49ea2"))
+  (instances (project "media_keyboard" (path "/d7fece08-eabc-47f1-9835-3e01299b11a6" (reference "SW3") (unit 1)))))
+(wire (pts (xy 223.52 101.60) (xy 218.44 101.60)) (stroke (width 0) (type default)) (uuid "0992ae12-e32c-48aa-aac1-a17a5d65924f"))
+(label "KEY" (at 218.44 101.60 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "52d5295d-8382-4b93-88fe-fdf9f5de03bd"))
+(wire (pts (xy 233.68 101.60) (xy 238.76 101.60)) (stroke (width 0) (type default)) (uuid "fbde0f5a-8e21-47b3-b1da-e3d0f70d1b8c"))
+(wire (pts (xy 238.76 101.60) (xy 238.76 104.14)) (stroke (width 0) (type default)) (uuid "c98c8a82-4e7b-4167-a100-4f01bbb15b2c"))
+(symbol (lib_id "power:GND") (at 238.76 104.14 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board no) (dnp no) (uuid "e717d420-f391-473d-aa7d-d717363a9205")
+  (property "Reference" "#PWR10" (at 242.57 102.87 0) (effects (font (size 1.27 1.27)) (hide yes)))
+  (property "Value" "GND" (at 238.76 108.59 0) (effects (font (size 1.27 1.27))))
+  (property "Footprint" "" (at 238.76 104.14 0) (effects (font (size 1.27 1.27)) (hide yes)))
+  (property "Datasheet" "" (at 238.76 104.14 0) (effects (font (size 1.27 1.27)) (hide yes)))
+  (pin "1" (uuid "9ad03850-2b8f-4c2e-b50e-5c58527ea334"))
+  (instances (project "media_keyboard" (path "/d7fece08-eabc-47f1-9835-3e01299b11a6" (reference "#PWR10") (unit 1)))))
+(wire (pts (xy 180.34 72.39) (xy 185.42 72.39)) (stroke (width 0) (type default)) (uuid "a57ed2c6-0e51-493c-8509-855d56eae59f"))
+(label "ENC_A" (at 185.42 72.39 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "7255a5aa-1bc1-4226-b58b-d6cde5cb6c63"))
+(wire (pts (xy 180.34 74.93) (xy 185.42 74.93)) (stroke (width 0) (type default)) (uuid "7232265d-aa57-4761-8c6b-4f3a21764828"))
+(label "ENC_B" (at 185.42 74.93 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "252d3e81-4762-4b7f-bd71-f3e670d109b8"))
+(wire (pts (xy 180.34 77.47) (xy 185.42 77.47)) (stroke (width 0) (type default)) (uuid "cd49e053-0acf-485a-a682-3845c7612707"))
+(label "KEY" (at 185.42 77.47 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "5522beb0-fb63-4fc7-a0ce-60d19ac801e6"))
+(symbol (lib_id "power:PWR_FLAG") (at 113.03 50.80 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board no) (dnp no) (uuid "12bc569b-6a11-482b-95a0-7e4552b1a6a0")
+  (property "Reference" "#FLG01" (at 113.03 47.80 0) (effects (font (size 1.27 1.27)) (hide yes)))
+  (property "Value" "PWR_FLAG" (at 113.03 46.80 0) (effects (font (size 1.27 1.27)) (hide yes)))
+  (property "Footprint" "" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+  (property "Datasheet" "" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+  (pin "1" (uuid "9a2da9e2-4ce0-4d95-8102-8b52314597d2"))
+  (instances (project "media_keyboard" (path "/d7fece08-eabc-47f1-9835-3e01299b11a6" (reference "#FLG01") (unit 1)))))
+(text "POWER (5 V bus, BLE only, no USB data)\nU1 POWER_IN USB-C in the back edge <- 5 V >= 2 A charger. USBIN unused.\nJ1/J2: vertical USB-C patch-board plugs, 56k CC->VBUS on board, wired to the 5 V bus.\nD1 SS14: blocks back-feed into the 5 V bus when the XIAO is on its own USB-C (flashing)." (exclude_from_sim no) (at 20.32 132.08 0) (effects (font (size 1.27 1.27)) (justify left top)) (uuid "342d7dd5-503b-4bb1-bb4b-bb53fa25e4f8"))
+(text "XIAO (ZMK, BLE HID mouse)\nD0/D1 = encoder A/B, D2 = key; internal pull-ups, common to GND.\nBattery on the BAT+/BAT- underside pads; built-in charger (50/100 mA).\nSleep: idle 30 s, deep sleep 2 min; the key wakes it." (exclude_from_sim no) (at 160.02 132.08 0) (effects (font (size 1.27 1.27)) (justify left top)) (uuid "c1c562fc-191d-445e-b813-a382db67903a"))
+(text "Media keyboard: power and wheel/button wiring" (exclude_from_sim no) (at 20.32 20.32 0) (effects (font (size 2.0 2.0)) (justify left top)) (uuid "61007ab0-926b-4e6d-a657-c3b8b17fdea4"))
+(sheet_instances (path "/" (page "1")))
+(embedded_fonts no)
+)

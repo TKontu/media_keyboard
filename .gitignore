@@ -1,0 +1,11 @@
+*.gz
+review/assembly.glb
+cad/case_part*.stl
+Thumbs.db
+__pycache__/
+*.jpg
+*.jpeg
+*.png
+*.PNG
+*.gif
+*.xcf
